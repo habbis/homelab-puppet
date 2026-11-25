@@ -48,6 +48,7 @@ remote-control:
     control-key-file: "/etc/nsd/nsd_control.key"
     control-cert-file: "/etc/nsd/nsd_control.pem"
 
+<% if scrope['roles::nsd_nameserver::type_ns_server'] == 'secondary' -%>
 # generate secret key
 # dd if=/dev/random of=/dev/stdout count=1 bs=32 | base64
 key:
@@ -72,6 +73,47 @@ zone:
     zonefile: no.habbfarm.net.forward
     allow-notify: 10.31.3.2 notify_axfr
     request-xfr: AXFR 10.31.3.2@53 notify_axfr
+
+<% elsif scrope['roles::nsd_nameserver::type_ns_server'] == 'transfere_secondary' -%>
+# generate secret key
+# dd if=/dev/random of=/dev/stdout count=1 bs=32 | base64
+key:
+   name: "notify_axfr"
+   algorithm: hmac-md5
+   secret: "<%= scope['roles::nsd_nameserver::hmac_md5_secret'] %>"
+
+key:
+   name: "transfere_axfr"
+   algorithm: hmac-md5
+   secret: "<%= scope['roles::nsd_nameserver::hmac_md5_secret2'] %>"
+
+zone:
+    name: ncop.no
+    zonefile: ncop.no.forward
+    allow-notify: 10.31.3.2 notify_axfr
+    request-xfr: AXFR 10.31.3.2@53 notify_axfr
+    notify: 135.125.163.152 transfere_axfr
+    provide-xfr: 135.125.163.152 transfere_axfr
+    notify: 54.38.46.52 transfere_axfr
+    provide-xfr: 54.38.46.52 transfere_axfr
+    notify: 95.216.157.230 transfere_axfr
+    provide-xfr: 95.216.157.230 transfere_axfr
+    notify: 159.69.190.173 transfere_axfr
+    provide-xfr: 159.69.190.173 transfere_axfr
+
+zone:
+    name: habbfarm.net
+    zonefile: habbfarm.net.forward
+    allow-notify: 10.31.3.2 notify_axfr
+    request-xfr: AXFR 10.31.3.2@53 notify_axfr
+
+zone:
+    name: no.habbfarm.net
+    zonefile: no.habbfarm.net.forward
+    allow-notify: 10.31.3.2 notify_axfr
+    request-xfr: AXFR 10.31.3.2@53 notify_axfr
+
+<% end -%>
 
 #
 ### NSD authoritative only DNS

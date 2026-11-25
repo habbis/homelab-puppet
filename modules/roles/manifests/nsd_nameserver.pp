@@ -1,7 +1,9 @@
 # setup nsd nameserver
 class roles::nsd_nameserver (
 # @param hmac-md5_secret
-  String $hmac_md5_secret,) {
+  String $hmac_md5_secret,
+  String $hmac_md5_secret2,
+  Variant[String, Enum['secondary', 'transfere_secondary']]  $type_ns_server,) {
 
 if $facts['kernel'] == 'Linux' {
   package {

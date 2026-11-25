@@ -37,6 +37,9 @@
    - name: nautobot
      targets:
        - nautobot.dc1.ncop.no
+   - name: ns
+     targets:
+       - hf-ns3.dc1.ncop.no
  config:
    ssh:
       host-key-check: false
