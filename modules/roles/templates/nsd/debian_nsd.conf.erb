@@ -74,7 +74,7 @@ zone:
     allow-notify: 10.31.3.2 notify_axfr
     request-xfr: AXFR 10.31.3.2@53 notify_axfr
 
-<% elsif scrope['roles::nsd_nameserver::type_ns_server'] == 'transfere_secondary' -%>
+<% elsif scope['roles::nsd_nameserver::type_ns_server'] == 'transfere_secondary' -%>
 # generate secret key
 # dd if=/dev/random of=/dev/stdout count=1 bs=32 | base64
 key:
