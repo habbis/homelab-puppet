@@ -2,6 +2,9 @@
 classes:
   - patching_as_code
   - roles::nsd_nameserver
+  - salt
 
 patching_as_code::patch_group: group_tuesday
 roles::nsd_nameserver::type_ns_server: transfere_secondary
+salt::role: 'minion'
+salt::repo_version:  '3008'
