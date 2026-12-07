@@ -48,7 +48,7 @@ remote-control:
     control-key-file: "/etc/nsd/nsd_control.key"
     control-cert-file: "/etc/nsd/nsd_control.pem"
 
-<% if scrope['roles::nsd_nameserver::type_ns_server'] == 'secondary' -%>
+<% if scope['roles::nsd_nameserver::type_ns_server'] == 'secondary' -%>
 # generate secret key
 # dd if=/dev/random of=/dev/stdout count=1 bs=32 | base64
 key:
