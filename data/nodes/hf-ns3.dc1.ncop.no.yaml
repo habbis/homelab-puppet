@@ -8,3 +8,4 @@ patching_as_code::patch_group: group_tuesday
 roles::nsd_nameserver::type_ns_server: transfere_secondary
 salt::role: 'minion'
 salt::repo_version:  '3008'
+salt::master: 'hf-salt1.dc1.ncop.no'
