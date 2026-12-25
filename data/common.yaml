@@ -56,3 +56,9 @@ patching_as_code::patch_schedule:
     hours: 09:00 - 22:00
     max_runs: 10
     reboot: ifneeded
+  everyday_daytime_never_reboot:
+    day_of_week: Any
+    count_of_week: [1,2,3,4,5]
+    hours: 09:00 - 14:00
+    max_runs: 10
+    reboot: never

@@ -1,4 +1,5 @@
 ---
 classes:
-  - proxmox_vm
+  - patching_as_code
 
+patching_as_code::patch_group: everyday_daytime_never_reboot
